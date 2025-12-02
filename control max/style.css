@@ -1,0 +1,614 @@
+/* ===========================
+   TODO BAJO CONTROL — estilos
+   Paleta suave y moderna
+   =========================== */
+
+:root {
+  /* Colores base */
+  --bg-body: #0f172a;
+  /* azul grisáceo oscuro de fondo */
+  --bg-card: #ffffff;
+  --bg-card-soft: #f3f4ff;
+  --bg-toolbar: #eef2ff;
+
+  /* Texto */
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-soft: #94a3b8;
+
+  /* Accentos */
+  --primary: #6366f1;
+  /* índigo suave */
+  --primary-soft: rgba(99, 102, 241, 0.12);
+  --primary-hover: #4f46e5;
+
+  --accent: #14b8a6;
+  /* verde menta */
+  --accent-soft: rgba(20, 184, 166, 0.12);
+
+  --warning: #f97316;
+  /* naranja suave */
+  --warning-soft: rgba(249, 115, 22, 0.1);
+
+  --danger: #fb7185;
+  /* rojo rosado suave */
+  --danger-soft: rgba(251, 113, 133, 0.12);
+
+  /* Bordes y sombras */
+  --border-subtle: rgba(148, 163, 184, 0.3);
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.18);
+  --radius-card: 18px;
+  --radius-pill: 999px;
+
+  /* Toggles */
+  --toggle-off-bg: #e5e7eb;
+  --toggle-off-knob: #9ca3af;
+  --toggle-on-bg: rgba(20, 184, 166, 0.75);
+  --toggle-on-knob: #ecfeff;
+
+  /* Otros */
+  --table-stripe: #f9fafb;
+  --table-hover: #eef2ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: var(--text-main);
+}
+
+/* Fondo general con gradiente suave */
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.15), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(45, 212, 191, 0.18), transparent 55%),
+    var(--bg-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===========================
+   LAYOUT PRINCIPAL
+   =========================== */
+
+.container {
+  width: min(960px, 100%);
+  margin: 32px auto 24px;
+  background: linear-gradient(135deg, #ffffff, #f9fafb);
+  border-radius: var(--radius-card);
+  padding: 28px 26px 24px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+/* Título */
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.7rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ===========================
+   TOOLBARS
+   =========================== */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-toolbar);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  margin-bottom: 10px;
+}
+
+/* Buscador principal ocupa más espacio */
+#searchInput {
+  flex: 1 1 220px;
+}
+
+.toolbar-status {
+  margin-top: 6px;
+  background: #f1f5f9;
+  justify-content: center;
+}
+
+.status-indicator {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.status-indicator.connected {
+  color: #16a34a;
+}
+
+.status-indicator.error {
+  color: #be123c;
+}
+
+/* ===========================
+   TAGS DE BÚSQUEDA RÁPIDA
+   =========================== */
+
+.search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-left: 4px;
+}
+
+.tag-btn {
+  background: #e0e7ff;
+  color: #4338ca;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-weight: 500;
+}
+
+.tag-btn:hover {
+  background: #c7d2fe;
+  transform: translateY(-1px);
+}
+
+.tag-btn-edit {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 4px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.tag-btn-edit:hover {
+  background: #f1f5f9;
+  color: var(--text-main);
+}
+
+/* ===========================
+   ELEMENTOS DE FORM / INPUTS
+   =========================== */
+
+input[type="text"],
+input[type="search"],
+select {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  outline: none;
+  background-color: #ffffff;
+  color: var(--text-main);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35);
+  background-color: #fdfdff;
+}
+
+/* Filtro select */
+#filterSelect {
+  min-width: 140px;
+  background: #ffffff;
+}
+
+/* Formulario de alta */
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0 12px;
+}
+
+.form input[type="text"] {
+  flex: 1 1 220px;
+}
+
+/* ===========================
+   BOTONES
+   =========================== */
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #e5e7eb;
+  color: #111827;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+button:hover {
+  background: #d4d4d8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(148, 163, 184, 0.35);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Botón agregar (primario) */
+#addBtn {
+  background: var(--primary);
+  color: #f9fafb;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+#addBtn:hover {
+  background: var(--primary-hover);
+}
+
+/* Botón limpiar búsqueda (iconito X) */
+#clearSearch {
+  padding-inline: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  box-shadow: none;
+}
+
+#clearSearch:hover {
+  background: rgba(148, 163, 184, 0.2);
+}
+
+/* Botón eliminar fila */
+.btn-delete {
+  background: var(--danger-soft);
+  color: #be123c;
+  padding-inline: 14px;
+  font-size: 0.82rem;
+}
+
+.btn-delete:hover {
+  background: rgba(251, 113, 133, 0.25);
+}
+
+/* ===========================
+   TABLA
+   =========================== */
+
+#activitiesTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+#activitiesTable thead {
+  background: linear-gradient(135deg, #e5e7eb, #eef2ff);
+}
+
+#activitiesTable th,
+#activitiesTable td {
+  padding: 10px 10px;
+  text-align: left;
+}
+
+#activitiesTable th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+#activitiesTable tbody tr {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+#activitiesTable tbody tr:nth-child(odd) {
+  background: var(--table-stripe);
+}
+
+#activitiesTable tbody tr:hover {
+  background: var(--table-hover);
+}
+
+/* Fila completada (done) - versión sin desalinear encabezados */
+#activitiesTable tbody tr.row-done {
+  background: #f5f5ff;
+}
+
+/* Si quieres mantener una marquita sutil en la primera columna,
+   usamos un borde interno en la primera celda, que NO mueve los encabezados */
+#activitiesTable tbody tr.row-done td:first-child {
+  border-left: 4px solid var(--accent);
+}
+
+/* Celdas editables */
+td[contenteditable="true"] {
+  cursor: text;
+  border-radius: 6px;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+td[contenteditable="true"]:hover {
+  background-color: #f8fafc;
+}
+
+td[contenteditable="true"]:focus-visible,
+td[contenteditable="true"]:focus {
+  outline: none;
+  background-color: #eef2ff;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.4) inset;
+}
+
+/* Columna estado centrada */
+.state-cell {
+  text-align: center;
+}
+
+/* ===========================
+   SWITCH / TOGGLE
+   =========================== */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 22px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--toggle-off-bg);
+  transition: background-color 0.18s ease;
+  border-radius: 999px;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--toggle-off-knob);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+}
+
+.switch input:checked+.slider {
+  background-color: var(--toggle-on-bg);
+}
+
+.switch input:checked+.slider::before {
+  transform: translateX(18px);
+  background-color: var(--toggle-on-knob);
+}
+
+/* ===========================
+   HINT / PIE / STATS
+   =========================== */
+
+.hint {
+  margin: 8px 2px 2px;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.stats-line {
+  margin: 6px 2px 4px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+footer {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+/* ===========================
+   ACCESIBILIDAD & RESPONSIVE
+   =========================== */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(129, 140, 248, 0.9);
+  outline-offset: 2px;
+}
+
+/* Scrollbar sutil (solo navegadores basados en WebKit) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.8);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 1);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .container {
+    margin: 10px;
+    padding: 16px;
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* Toolbar en columna */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  /* Grupo de búsqueda integrado */
+  .search-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(148, 163, 184, 0.5);
+    border-radius: 999px;
+    padding: 2px;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .search-group:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.35);
+  }
+
+  #searchInput {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    flex: 1;
+    width: auto;
+    padding: 8px 0 8px 16px;
+    /* Padding izquierdo */
+    margin: 0;
+  }
+
+  #searchInput:focus {
+    box-shadow: none;
+  }
+
+  #clearSearch {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0 12px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .toolbar>select {
+    width: 100%;
+  }
+
+  /* Formulario en columna */
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .form input[type="text"] {
+    flex: none;
+    width: 100%;
+  }
+
+  #addBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* --- TABLA CON SCROLL HORIZONTAL (Wrapper) --- */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: #ffffff;
+  }
+
+  #activitiesTable {
+    min-width: 650px;
+    /* Forzar ancho para activar scroll */
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  #activitiesTable th,
+  #activitiesTable td {
+    padding: 12px 10px;
+    font-size: 0.85rem;
+    white-space: normal;
+    text-align: left;
+    /* Asegurar alineación a la izquierda */
+  }
+
+  /* Columna estado centrada */
+  .state-cell {
+    text-align: center !important;
+  }
+}

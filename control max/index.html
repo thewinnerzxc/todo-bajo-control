@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Todo Bajo Control</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container">
+    <h1>🍃 Todo Bajo Control</h1>
+    <p class="subtitle">
+      Registra tus actividades diarias, mantén la calma y sincroniza tus apuntes entre dispositivos.
+    </p>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Barra superior: búsqueda + filtro + tags -->
+    <div class="toolbar">
+      <div class="search-group">
+        <input id="searchInput" type="text" placeholder="Buscar actividad o punto clave..." />
+        <button id="clearSearch" title="Limpiar búsqueda">✖️</button>
+      </div>
+
+      <select id="filterSelect" title="Filtrar por estado">
+        <option value="all">Todos</option>
+        <option value="pending">Pendientes</option>
+        <option value="done">Completados</option>
+      </select>
+
+      <!-- Tags de búsqueda rápida -->
+      <div id="searchTags" class="search-tags"></div>
+    </div>
+
+    <!-- Estado de conexión -->
+    <div class="toolbar toolbar-status">
+      <span id="connectionStatus" class="status-indicator">Conectando...</span>
+    </div>
+
+    <!-- Formulario de ingreso -->
+    <div class="form">
+      <input id="keyPoints" type="text" placeholder="Puntos clave (título breve)" />
+      <input id="activity" type="text" placeholder="Descripción o actividad realizada" />
+      <button id="addBtn" title="Agregar nueva actividad">➕ Agregar</button>
+    </div>
+
+    <!-- Línea de estadísticas -->
+    <p id="stats" class="stats-line">
+      0 actividades · 0 pendientes · 0 completadas
+    </p>
+
+    <!-- Tabla principal -->
+    <div class="table-responsive">
+      <table id="activitiesTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Fecha</th>
+            <th>Puntos clave</th>
+            <th>Actividad</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pie -->
+  <footer>
+    <p>Hecho con serenidad ☕ por <b>Edgar &amp; ChatGPT GPT-5</b></p>
+  </footer>
+
+  <!-- Script principal -->
+  <script src="app.js"></script>
+</body>
+
+</html>
